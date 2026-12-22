@@ -1,0 +1,666 @@
+{
+  "game": "DEADLINE DASH - Survive the Student Life",
+  "version": "1.0.0",
+  "defaultTasks": [
+    {
+      "id": "t-assign-1",
+      "title": "AVL vs Red-Black Reading",
+      "buildingId": "library",
+      "priority": "high",
+      "timeLimitSec": 135,
+      "prompt": "Read the passage carefully and spot all key ideas.",
+      "quiz": {
+        "mode": "reading",
+        "title": "Balanced Binary Search Trees",
+        "passage": "Self-balancing binary search trees guarantee O(log n) lookup, insertion, and deletion by preventing the tree from skewing into a linked list. AVL trees enforce strict height balance (at most 1 level difference between subtrees), making reads slightly faster. Red-Black trees relax balance slightly so insertions and deletions need fewer rotations — ideal for write-heavy maps and schedulers.",
+        "keyPoints": [
+          "Both guarantee O(log n) search, insert & delete",
+          "AVL trees are more strictly balanced (faster reads)",
+          "Red-Black trees do fewer rotations on updates"
+        ],
+        "explanation": "Use AVL when lookups dominate; use Red-Black trees when inserts and deletes happen frequently."
+      }
+    },
+    {
+      "id": "t-code-1",
+      "title": "REST API Debug Sprint",
+      "buildingId": "lab",
+      "priority": "critical",
+      "timeLimitSec": 114,
+      "prompt": "Patch the auth middleware timeout before the lab check!",
+      "quiz": {
+        "mode": "mcq",
+        "question": "Which HTTP status code best indicates an expired auth token?",
+        "options": [
+          "401 Unauthorized",
+          "404 Not Found",
+          "502 Bad Gateway"
+        ],
+        "correct": 0,
+        "explanation": "401 tells the client authentication is missing or expired, prompting a refresh or login."
+      }
+    },
+    {
+      "id": "t-proj-1",
+      "title": "Hackathon Pitch Deck",
+      "buildingId": "project",
+      "priority": "medium",
+      "timeLimitSec": 195,
+      "prompt": "Design the problem, architecture, and live demo slides.",
+      "quiz": {
+        "mode": "mcq",
+        "question": "What wins judges over fastest during a 2-minute demo?",
+        "options": [
+          "30 slides of text",
+          "Working live flow",
+          "Tiny font UML"
+        ],
+        "correct": 1,
+        "explanation": "Showing the core feature working live proves execution far better than heavy slides."
+      }
+    },
+    {
+      "id": "t-exam-1",
+      "title": "Operating Systems Quiz",
+      "buildingId": "exam",
+      "priority": "high",
+      "timeLimitSec": 174,
+      "prompt": "Scheduling, deadlocks, and virtual memory rapid check.",
+      "quiz": {
+        "mode": "mcq",
+        "question": "Which condition is NOT required for a deadlock?",
+        "options": [
+          "Mutual Exclusion",
+          "Circular Wait",
+          "Preemption"
+        ],
+        "correct": 2,
+        "explanation": "Deadlock requires NO preemption. If resources can be forcibly preempted, deadlock breaks."
+      }
+    },
+    {
+      "id": "t-assign-2",
+      "title": "Calculus Context Reading",
+      "buildingId": "library",
+      "priority": "medium",
+      "timeLimitSec": 240,
+      "prompt": "Read the summary notes and highlight the core concepts.",
+      "quiz": {
+        "mode": "reading",
+        "title": "The Fundamental Theorem of Calculus",
+        "passage": "Differentiation measures an instantaneous rate of change (the slope of a tangent line), while definite integration sums infinitely small slices to find total accumulation (area under a curve). The Fundamental Theorem connects both ideas: integrating a function’s derivative over [a, b] simply equals the net change F(b) − F(a), turning tough area sums into quick antiderivative evaluations.",
+        "keyPoints": [
+          "Derivatives measure instantaneous rate / slope",
+          "Integrals measure total accumulated area",
+          "Net change links both: F(b) − F(a)"
+        ],
+        "explanation": "Remember: derivative = rate of change, integral = accumulated total."
+      }
+    },
+    {
+      "id": "t-code-2",
+      "title": "UI Bug Bash & Deploy",
+      "buildingId": "lab",
+      "priority": "high",
+      "timeLimitSec": 258,
+      "prompt": "Fix the responsive layout glitch and pass the build check.",
+      "quiz": {
+        "mode": "mcq",
+        "question": "Which CSS property stops flex items from overflowing?",
+        "options": [
+          "min-width: 0",
+          "cursor: pointer",
+          "z-index: -1"
+        ],
+        "correct": 0,
+        "explanation": "Flex items default to min-width: auto; setting min-width: 0 allows shrinking and wrapping."
+      }
+    },
+    {
+      "id": "t-proj-2",
+      "title": "Final Capstone Demo",
+      "buildingId": "project",
+      "priority": "critical",
+      "timeLimitSec": 285,
+      "prompt": "Coordinate teammates and rehearse the final presentation.",
+      "quiz": {
+        "mode": "mcq",
+        "question": "Best backup plan if demo Wi-Fi drops on stage?",
+        "options": [
+          "Blame the router",
+          "Offline fallback mode",
+          "Close the laptop"
+        ],
+        "correct": 1,
+        "explanation": "A local/offline fallback guarantees your pitch finishes smoothly no matter the network."
+      }
+    },
+    {
+      "id": "t-exam-2",
+      "title": "Algorithms Midterm Exam",
+      "buildingId": "exam",
+      "priority": "critical",
+      "timeLimitSec": 300,
+      "prompt": "Write a clear descriptive explanation of Binary Search.",
+      "quiz": {
+        "mode": "descriptive",
+        "question": "Explain how Binary Search works and why its time complexity is O(log n).",
+        "keywords": [
+          "sorted",
+          "middle",
+          "half",
+          "log"
+        ],
+        "minWords": 10,
+        "modelAnswer": "Binary Search requires a sorted array. It compares the target to the middle element and discards half of the remaining search range each step, finishing in O(log n) time.",
+        "explanation": "Mentioning sorted input, checking the middle, and halving each step earns full credit!"
+      }
+    }
+  ],
+  "offlineAIChallenges": [
+    {
+      "id": "off-battery",
+      "title": "Laptop Battery at 6%!",
+      "category": "Tech",
+      "icon": "🔋",
+      "scenario": "Your laptop flashes CRITICAL BATTERY right before pushing your code. Every outlet nearby is taken!",
+      "choices": [
+        {
+          "label": "Sprint to Lab Outlet",
+          "detail": "-14s, -8 Energy, +120 Score",
+          "outcome": "You snagged the last corner socket and pushed clean code just in time!",
+          "effects": {
+            "energy": -8,
+            "focus": 5,
+            "time": -14,
+            "score": 120
+          }
+        },
+        {
+          "label": "Borrow Friend’s Charger",
+          "detail": "+10 Focus, -5s, +70 Score",
+          "outcome": "A classmate lent you a USB-C brick in exchange for your notes.",
+          "effects": {
+            "energy": 0,
+            "focus": 10,
+            "time": -5,
+            "score": 70
+          }
+        },
+        {
+          "label": "Drop Brightness & Risk It",
+          "detail": "+10s saved, -15 Focus, +40 Score",
+          "outcome": "Barely saved at 1%! Your eyes are tired, though.",
+          "effects": {
+            "energy": -4,
+            "focus": -15,
+            "time": 8,
+            "score": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "off-teammate",
+      "title": "Urgent Teammate SOS",
+      "category": "Teamwork",
+      "icon": "🆘",
+      "scenario": "Your project partner accidentally deleted the demo CSS 10 minutes before the review!",
+      "choices": [
+        {
+          "label": "Emergency Pair-Fix",
+          "detail": "-12 Energy, -10s, +170 Score",
+          "outcome": "Legend move! You restored the repo from reflog and earned huge trust.",
+          "effects": {
+            "energy": -12,
+            "focus": 6,
+            "time": -10,
+            "score": 170
+          }
+        },
+        {
+          "label": "Send Quick Git Guide",
+          "detail": "-5 Focus, +85 Score",
+          "outcome": "They recovered half the styles themselves while you stayed on track.",
+          "effects": {
+            "energy": -2,
+            "focus": -5,
+            "time": 0,
+            "score": 85
+          }
+        },
+        {
+          "label": "Mute & Focus on Exam",
+          "detail": "+12 Focus, -60 Score",
+          "outcome": "Your own prep stayed sharp, though the team Slack is exploding.",
+          "effects": {
+            "energy": 4,
+            "focus": 12,
+            "time": 5,
+            "score": -60
+          }
+        }
+      ]
+    },
+    {
+      "id": "off-early-deadline",
+      "title": "Surprise Early Deadline!",
+      "category": "Academic",
+      "icon": "⏰",
+      "scenario": "Professor announces the portal closes earlier than listed due to “server maintenance.”",
+      "choices": [
+        {
+          "label": "Turbo Submit Draft",
+          "detail": "-14 Energy, +135 Score",
+          "outcome": "Not flawless, but timestamped early! The professor appreciates the hustle.",
+          "effects": {
+            "energy": -14,
+            "focus": -6,
+            "time": 10,
+            "score": 135
+          }
+        },
+        {
+          "label": "Email Polite Extension",
+          "detail": "+16s time, -10 Focus",
+          "outcome": "Approved! You got a tiny grace window — spend it wisely.",
+          "effects": {
+            "energy": 0,
+            "focus": -10,
+            "time": 16,
+            "score": 35
+          }
+        },
+        {
+          "label": "Polish & Gamble",
+          "detail": "-12s, +160 Score",
+          "outcome": "You hit Submit with 3 seconds to spare. Pure adrenaline!",
+          "effects": {
+            "energy": -10,
+            "focus": -8,
+            "time": -12,
+            "score": 160
+          }
+        }
+      ]
+    },
+    {
+      "id": "off-wifi",
+      "title": "Campus Wi-Fi Crashed!",
+      "category": "Tech",
+      "icon": "📶",
+      "scenario": "Every laptop in the quad just lost internet during peak submission hour.",
+      "choices": [
+        {
+          "label": "Use Phone Hotspot",
+          "detail": "-6 Focus, +110 Score",
+          "outcome": "Data bill ouch, but you stayed connected and kept your momentum!",
+          "effects": {
+            "energy": -3,
+            "focus": -6,
+            "time": 0,
+            "score": 110
+          }
+        },
+        {
+          "label": "Run to Computer Lab LAN",
+          "detail": "-12 Energy, +145 Score",
+          "outcome": "Gigabit Ethernet saved the day — uploads flew in milliseconds!",
+          "effects": {
+            "energy": -12,
+            "focus": 10,
+            "time": -6,
+            "score": 145
+          }
+        },
+        {
+          "label": "Work Offline & Breathe",
+          "detail": "+16 Energy, +12 Focus",
+          "outcome": "Zero distractions helped you draft your clearest solution yet.",
+          "effects": {
+            "energy": 16,
+            "focus": 12,
+            "time": -8,
+            "score": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "off-popquiz",
+      "title": "Unexpected Pop Quiz!",
+      "category": "Academic",
+      "icon": "📋",
+      "scenario": "The TA drops a surprise 5-minute bonus quiz on the front desk as you walk past.",
+      "choices": [
+        {
+          "label": "Tackle It Confidently",
+          "detail": "-10 Energy, +155 Score",
+          "outcome": "Nailed the tricky edge case! Bonus marks locked in.",
+          "effects": {
+            "energy": -10,
+            "focus": 6,
+            "time": -8,
+            "score": 155
+          }
+        },
+        {
+          "label": "Quick Guess & Dash",
+          "detail": "-4 Focus, +60 Score",
+          "outcome": "Partial credit earned without wrecking your schedule.",
+          "effects": {
+            "energy": -3,
+            "focus": -4,
+            "time": 4,
+            "score": 60
+          }
+        },
+        {
+          "label": "Skip to Guard Energy",
+          "detail": "+10 Energy, -45 Score",
+          "outcome": "You stayed fresh for higher-priority deadlines waiting across campus.",
+          "effects": {
+            "energy": 10,
+            "focus": 5,
+            "time": 8,
+            "score": -45
+          }
+        }
+      ]
+    },
+    {
+      "id": "off-coffee",
+      "title": "Free Cold Brew Cart!",
+      "category": "Wellness",
+      "icon": "☕",
+      "scenario": "A campus club is giving away iced espresso samples near the fountain — huge line forming!",
+      "choices": [
+        {
+          "label": "Double Shot Power-Up",
+          "detail": "+28 Energy, -8s, +40 Score",
+          "outcome": "Instant caffeine warp! Your stride feels unstoppable.",
+          "effects": {
+            "energy": 28,
+            "focus": 8,
+            "time": -8,
+            "score": 40
+          }
+        },
+        {
+          "label": "Quick Water & Stretch",
+          "detail": "+14 Energy, +16 Focus",
+          "outcome": "Hydrated and calm — zero caffeine crash later!",
+          "effects": {
+            "energy": 14,
+            "focus": 16,
+            "time": -2,
+            "score": 50
+          }
+        },
+        {
+          "label": "Keep Sprinting Past",
+          "detail": "+6s saved, +80 Score",
+          "outcome": "Iron discipline! You beat the crowd straight to your task.",
+          "effects": {
+            "energy": -4,
+            "focus": 4,
+            "time": 6,
+            "score": 80
+          }
+        }
+      ]
+    },
+    {
+      "id": "off-printer",
+      "title": "Library Printer Jam",
+      "category": "Tech",
+      "icon": "🖨️",
+      "scenario": "The only printer holding your lab report flashes “PAPER JAM 0x42” with 3 students watching.",
+      "choices": [
+        {
+          "label": "Fix the Roller Like a Pro",
+          "detail": "-6 Energy, +130 Score",
+          "outcome": "Everyone claps as the pages slide out warm and crisp!",
+          "effects": {
+            "energy": -6,
+            "focus": 12,
+            "time": -6,
+            "score": 130
+          }
+        },
+        {
+          "label": "Switch to PDF Link",
+          "detail": "+10s saved, +65 Score",
+          "outcome": "Digital submission accepted — smart shortcut!",
+          "effects": {
+            "energy": 0,
+            "focus": 2,
+            "time": 10,
+            "score": 65
+          }
+        },
+        {
+          "label": "Wait in Backup Queue",
+          "detail": "-15s, +12 Energy",
+          "outcome": "Slow line, but you caught your breath scrolling flashcards.",
+          "effects": {
+            "energy": 12,
+            "focus": 5,
+            "time": -15,
+            "score": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "off-memes",
+      "title": "Group Chat Meltdown",
+      "category": "Social",
+      "icon": "💬",
+      "scenario": "Your hostel group just sent 47 messages debating tonight’s pizza toppings.",
+      "choices": [
+        {
+          "label": "Enable Do-Not-Disturb",
+          "detail": "+18 Focus, +90 Score",
+          "outcome": "Sweet silence! Your productivity instantly bounced back.",
+          "effects": {
+            "energy": 4,
+            "focus": 18,
+            "time": 4,
+            "score": 90
+          }
+        },
+        {
+          "label": "Vote Pepperoni & Bounce",
+          "detail": "+6 Energy, -4s, +50 Score",
+          "outcome": "Dinner secured in 5 seconds flat.",
+          "effects": {
+            "energy": 6,
+            "focus": 0,
+            "time": -4,
+            "score": 50
+          }
+        },
+        {
+          "label": "Argue for Pineapple",
+          "detail": "-14 Focus, -12s, +10 Score",
+          "outcome": "Chaotic debate accomplished nothing, yet you feel weirdly energized.",
+          "effects": {
+            "energy": 12,
+            "focus": -14,
+            "time": -12,
+            "score": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "off-office-hours",
+      "title": "Golden Office Hours Tip",
+      "category": "Academic",
+      "icon": "💡",
+      "scenario": "You spot the professor leaving the Exam Hall early — she waves you over!",
+      "choices": [
+        {
+          "label": "Ask About Topic Weight",
+          "detail": "+18 Focus, +140 Score",
+          "outcome": "Jackpot! She confirmed Dynamic Programming is worth double marks.",
+          "effects": {
+            "energy": -4,
+            "focus": 18,
+            "time": -6,
+            "score": 140
+          }
+        },
+        {
+          "label": "Review Project Rubric",
+          "detail": "+110 Score, +8 Focus",
+          "outcome": "Easy extra points spotted on your live demo checklist!",
+          "effects": {
+            "energy": 0,
+            "focus": 8,
+            "time": -4,
+            "score": 110
+          }
+        },
+        {
+          "label": "Wave & Keep Moving",
+          "detail": "+10s saved, +35 Score",
+          "outcome": "You stayed glued to your own game plan.",
+          "effects": {
+            "energy": 2,
+            "focus": 0,
+            "time": 10,
+            "score": 35
+          }
+        }
+      ]
+    },
+    {
+      "id": "off-powernap",
+      "title": "Sunlit Bench Temptation",
+      "category": "Wellness",
+      "icon": "😴",
+      "scenario": "A cool breeze hits the quad bench. Your eyes feel heavy after pulling an all-nighter.",
+      "choices": [
+        {
+          "label": "10-Min Power Nap",
+          "detail": "+32 Energy, -16s",
+          "outcome": "You woke up refreshed — brain fog completely cleared!",
+          "effects": {
+            "energy": 32,
+            "focus": 14,
+            "time": -16,
+            "score": 25
+          }
+        },
+        {
+          "label": "Jumping Jacks Reset",
+          "detail": "+16 Energy, +10 Focus",
+          "outcome": "Blood flowing again without losing precious clock time!",
+          "effects": {
+            "energy": 16,
+            "focus": 10,
+            "time": -3,
+            "score": 55
+          }
+        },
+        {
+          "label": "Push Through Fatigue",
+          "detail": "-15 Energy, +95 Score",
+          "outcome": "Pure grit! Just remember to visit the Rest Area Café soon.",
+          "effects": {
+            "energy": -15,
+            "focus": -8,
+            "time": 6,
+            "score": 95
+          }
+        }
+      ]
+    },
+    {
+      "id": "off-git-conflict",
+      "title": "Massive Merge Conflict!",
+      "category": "Tech",
+      "icon": "🔀",
+      "scenario": "38 files turned red with `<<<<<<< HEAD` markers right before your lab assessment.",
+      "choices": [
+        {
+          "label": "Careful Manual Resolve",
+          "detail": "-10 Energy, -10s, +165 Score",
+          "outcome": "Zero regressions and all tests green. Ship it!",
+          "effects": {
+            "energy": -10,
+            "focus": -4,
+            "time": -10,
+            "score": 165
+          }
+        },
+        {
+          "label": "Checkout Clean Branch",
+          "detail": "+8 Focus, +80 Score",
+          "outcome": "Safely cherry-picked the core feature and stayed calm.",
+          "effects": {
+            "energy": -2,
+            "focus": 8,
+            "time": -2,
+            "score": 80
+          }
+        },
+        {
+          "label": "Accept Ours & Pray",
+          "detail": "+10s saved, -16 Focus",
+          "outcome": "Fast! Wait… did someone’s navbar just disappear?",
+          "effects": {
+            "energy": 0,
+            "focus": -16,
+            "time": 10,
+            "score": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "off-mentor",
+      "title": "Hackathon Mentor Drop-In",
+      "category": "Teamwork",
+      "icon": "🧑‍🏫",
+      "scenario": "An alumni engineer stops by your bench offering 2 minutes of honest pitch feedback.",
+      "choices": [
+        {
+          "label": "Pitch Full Demo Flow",
+          "detail": "-6 Energy, +150 Score",
+          "outcome": "Her UX suggestion made your project 10x clearer for judges!",
+          "effects": {
+            "energy": -6,
+            "focus": 12,
+            "time": -6,
+            "score": 150
+          }
+        },
+        {
+          "label": "Ask One Quick Question",
+          "detail": "+90 Score, +10 Focus",
+          "outcome": "Crisp insight without interrupting your sprint.",
+          "effects": {
+            "energy": 0,
+            "focus": 10,
+            "time": -2,
+            "score": 90
+          }
+        },
+        {
+          "label": "Trade Contacts Later",
+          "detail": "+8s saved, +30 Score",
+          "outcome": "You kept racing the clock and grabbed her card.",
+          "effects": {
+            "energy": 4,
+            "focus": 0,
+            "time": 8,
+            "score": 30
+          }
+        }
+      ]
+    }
+  ]
+}

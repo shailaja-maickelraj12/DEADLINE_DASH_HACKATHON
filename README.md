@@ -2,40 +2,83 @@
 
 > **Too Many Tasks. Too Little Time. Can You Survive?**
 
-A complete, playable **3D browser-based college survival game** built for hackathon demonstrations using **Three.js**, **Vite**, **Vanilla JS/CSS**, **Web Audio API**, **LocalStorage**, and a **server-side Gemini API proxy** for dynamic AI-generated challenges.
+A playable **3D college survival & active-study game** built with **Three.js**, **Vite**, **Vanilla JS/CSS**, **Web Audio API**, **LocalStorage**, and a **server-side Gemini API proxy** for dynamic AI-generated challenges.
 
 ---
 
-## ✨ Features
+## 🎮 What It Does
 
-- **Interactive 3D College Campus**
-  - **Library** — Assignments & Research
-  - **Computer Lab** — Coding Assessments
-  - **Examination Hall** — Exams & Pop Quizzes
-  - **Project Room** — Group Projects & Capstone Demos
-  - **Rest Area Café** — Espresso, Beanbag Chill & Power Naps to recover Energy & Focus
-  - Central fountain plaza, welcome arch, perimeter loop road, campus shuttle bus, trees, benches, flower planters, pennant flags, vending machine, clouds, and **dynamic Morning → Golden Hour → Twilight lighting** where streetlamps and windows turn on as deadlines close in!
-- **4 Selectable Student Characters** (live 3D rotating preview!)
-  - **Aria** (*The Coder*) — `+25% Coding & Lab Speed`
-  - **Leo** (*The Strategist*) — `+25% Exam & Assignment Mastery`
-  - **Maya** (*The Energizer*) — `+18% Sprint & +35% Rest Recovery`
-  - **Zain** (*The Organizer*) — `+25% Project Bonus & High Distraction Resistance`
-- **Full Gameplay Loop**
-  - Countdown clock (5:00 Full Day or 3:00 Hackathon Demo Blitz mode)
-  - Energy & Focus meters with fatigue speed penalty and warning vignette
-  - Task Dashboard (`Tab`), 3D floor waypointer arrow, glowing roof beacons, and live **Campus Radar Mini-Map**
-  - Interactive Task Action mini-game with burst clicks + bonus quick-check question (`+75 pts`)
-  - Roaming chatty NPC friends, drifting social-media ping traps, and respawning coffee/snack pickups
-  - Combo multiplier, priority deadlines (`CRITICAL`, `HIGH`, `MEDIUM`), rewards & missed-deadline penalties
-  - **Three Endings:** `SURVIVOR`, `BARELY SURVIVED`, and `DEADLINE DISASTER`
-- **Gemini AI Integration (Zero Frontend Key Exposure)**
-  - Uses a Vite server-side middleware endpoint (`POST /api/challenge`) reading `GEMINI_API_KEY` from server environment variables.
-  - The API key is **never** prefixed with `VITE_` and **never** bundled into frontend JavaScript.
-  - Automatically falls back to a curated **12-card offline challenge deck** whenever the key is missing or the API is unreachable.
-- **Persistence & Polish**
-  - Top scores, best run, games played, tasks cleared, selected hero, and mute preference saved in `LocalStorage`.
-  - Procedural Web Audio API sound effects (no external MP3 files required).
-  - Smooth purple/navy glassmorphic gaming UI with responsive layout.
+Explore a sunlit-to-twilight 3D college campus (**Library**, **Computer Lab**, **Examination Hall**, **Project Room**, and **Rest Area Café**), pick from **4 student heroes** (*Aria*, *Leo*, *Maya*, *Zain*), dodge social-media pings and chatty NPC friends, grab coffee/snack pickups, handle unexpected AI dilemma events, and survive before the countdown runs out to reach one of **3 endings**: **SURVIVOR**, **BARELY SURVIVED**, or **DEADLINE DISASTER**.
+
+### Key Features
+- **Custom Time Limits:** Choose **Quick (3:00)**, **Standard (5:00)**, **Extended (8:00)**, or **Custom (1–30 minutes)**.
+- **3D Navigation:** Floating always-facing 3D building nameplates with live task counts, golden floor waypointer arrow, enlarged corner mini-map, and **Full Interactive Campus Map (`M`)**.
+- **Dynamic Atmosphere & Audio:** Morning → Sunset → Twilight sky & lamp lighting, looping background music (`public/audio/bg-music.m4a`) with pause ducking & volume slider, plus procedural Web Audio API sound effects.
+- **Leaderboard & Persistence:** Saves top scores, runs played, tasks cleared, hero choice, audio volume, and custom tasks in browser `LocalStorage`.
+
+---
+
+## ✨ Our Twist
+
+Instead of generic mini-games, **players turn their own real study schedule into a 3D survival run**:
+- Open **📝 Assign Tasks** (Main Menu) or **`Tab` → ＋ Assign New Task** (mid-game) to assign **custom tasks, priorities, exact per-task time limits, and study activities** to any campus block — with a **live in-game preview**.
+- **4 Activity Modes** (so the game is genuinely useful for studying):
+  - **📖 Reading Context Challenge (Library — no quiz question!):** Read a real study passage, check off key ideas, and add an optional 1-line summary note.
+  - **✍️ Descriptive Answer:** Write a multi-line explanation with a **live word counter** and **real-time key-concept chips** that turn green as you cover them, then compare against the sample answer.
+  - **🔘 Multiple Choice (A / B / C)** with instant explanation/study takeaway.
+  - **⚡ Short Answer Flashcard** with instant feedback.
+- Every run ends with a **📚 Real-Time Study Recap** reviewing your answers and takeaways.
+
+---
+
+## 🤖 AI Mode & Free Models Used
+
+- **Model:** **`gemini-2.0-flash`** (configurable via server env `GEMINI_MODEL`) called through Vite server-side middleware so `GEMINI_API_KEY` is **never exposed in frontend code**.
+- **Two Server Endpoints** ([src/ai/apiMiddleware.js](src/ai/apiMiddleware.js)):
+  - `POST /api/challenge` — Generates dynamic unexpected student-life dilemma popups (battery dying, teammate SOS, pop quizzes, Wi-Fi outages) with 3 strategic choices and validated integer consequences.
+  - `POST /api/question` — Drafts a helpful multiple-choice study question + explanation for a user-assigned task title when clicking **✨ Auto-Suggest Question**.
+- **Automatic Offline Fallback:** If `GEMINI_API_KEY` is not set or unreachable, the game seamlessly runs with a **12-card offline dilemma deck** and built-in **offline study-question helper**.
+
+---
+
+## 🏆 Scoring & Endings
+
+| Action / Event | Points / Effect |
+|---|---|
+| **CRITICAL** task base reward | `+280 pts` (`-20 Energy`, `-14 Focus`) |
+| **HIGH** task base reward | `+220 pts` (`-16 Energy`, `-12 Focus`) |
+| **MEDIUM** task base reward | `+175 pts` (`-13 Energy`, `-9 Focus`) |
+| **Study Question / Reading / Descriptive Bonus** | `+100 pts`, `+55–60%` progress, `+8–10 Focus` |
+| **Combo Multiplier** (consecutive completions) | Up to **x5** (`+12%` per combo tier) |
+| **Character Category Bonus** | Up to `+25%` score (e.g., Aria Coding, Zain Projects) |
+| **Pickups** (Coffee / Snack) | `+35 / +30 pts`, Energy & Focus boost |
+| **Early Victory Bonus** (all tasks done early) | `+4 pts` per second remaining |
+| **Missed Deadline Penalty** | `-1.0×` to `-1.5×` base penalty, `-10 Focus`, combo reset |
+
+**Endings:**
+- **🏆 SURVIVOR:** Complete `75%+` of assigned tasks (or `100%` early).
+- **😅 BARELY SURVIVED:** Complete `35%–74%` before time expires (or `60%+` with `500+ pts` on Energy collapse).
+- **💥 DEADLINE DISASTER:** Below `35%` completed or Energy collapses to `0`.
+
+---
+
+## ✅ How Puzzles & Answers Are Checked
+
+- **Reading Context (Library):** Tracks which **Key Ideas** the player explicitly checks off while reading; unlocks completion bonus once all key ideas are confirmed (optional reflection note saved to Study Recap).
+- **Descriptive Answer:** Counts words in real time and checks case-insensitive **key-concept keywords** (requires `minWords` and at least `50%` of listed keywords for the bonus), then displays hit/missed concepts alongside the **Model / Sample Answer**.
+- **Multiple Choice (MCQ):** Exact option index comparison (`0 / 1 / 2`) with instant correct-answer reveal and explanation.
+- **Short Answer:** Normalized string comparison (lowercase, alphanumeric-only exact/substring match).
+- **AI Challenges:** Strict JSON schema validation and integer range clamping on the server (`energy`/`focus` `-35..35`, `time` `-35..25`, `score` `-100..220`) before sending to the client.
+
+---
+
+## ⚠️ Known Limits
+
+- **No cloud database / accounts:** Leaderboard scores, stats, and custom tasks are stored locally per browser in `LocalStorage`.
+- **Descriptive answer grading is keyword-based** (plus word count), not semantic LLM grading, so equivalent synonyms outside the listed keywords may require manual comparison against the sample answer.
+- **Desktop-first controls:** Designed for keyboard + mouse (`WASD`, `Shift`, `E`, `Tab`, `M`, `H`, `Esc`); no virtual touch joystick for mobile yet.
+- **Audio autoplay policy:** Looping background music starts automatically after the first click or keypress in the browser.
+- **Live Gemini mode requires a server-side `.env` key:** Static builds without the Vite preview/dev middleware automatically fall back to the built-in offline decks.
 
 ---
 
@@ -44,71 +87,31 @@ A complete, playable **3D browser-based college survival game** built for hackat
 | Key / Input | Action |
 |---|---|
 | `W` `A` `S` `D` / Arrow Keys | Move around campus |
-| `Shift` | Sprint (uses extra Energy) |
-| `E` | Interact with nearby building or Rest Area Café |
-| `Tab` | Toggle Task Dashboard |
-| `Mouse Drag` / `Q` `R` | Orbit third-person camera |
-| `Mouse Wheel` | Zoom camera in/out |
-| `Esc` | Close modal or Pause game |
+| `Shift` | Sprint (costs extra Energy) |
+| `E` | Interact with building / Rest Area Café |
+| `Tab` | Open Task Dashboard & assign new task |
+| `M` | Full Interactive Campus Map |
+| `H` | Guide, Features & Controls |
+| `Mouse Drag` / `Q` `R` | Orbit third-person camera (`Scroll` to zoom) |
+| `Esc` | Close modal or Pause / Music Volume |
 
 ---
 
-## 📁 Folder Structure
+## 🚀 Run Locally
 
-```text
-d:\GAME_HACKATHON/
-├── index.html                 # Entry HTML & font imports
-├── package.json               # Vite + Three.js dependencies
-├── vite.config.js             # Vite config + server-side Gemini middleware
-├── .env.example               # Template for optional server-side GEMINI_API_KEY
-├── README.md                  # Setup & hackathon demo guide
-└── src/
-    ├── main.js                # Game bootstrap, state wiring & loop handlers
-    ├── styles/
-    │   └── main.css           # Purple/navy gaming UI theme, HUD & animations
-    ├── core/
-    │   ├── constants.js       # Characters, buildings, tasks, endings, tuning
-    │   ├── state.js           # Game state factory, clocks & ending evaluation
-    │   ├── storage.js         # LocalStorage leaderboard, settings & progress
-    │   └── audio.js           # Procedural Web Audio API sound effects
-    ├── game/
-    │   ├── campus.js          # 3D campus builder, colliders & day/night beacons
-    │   ├── character.js       # Articulated 3D student avatar & floor waypointer
-    │   ├── distractions.js    # Roaming NPC friends, social pings & pickups
-    │   ├── particles.js       # 3D confetti/sparkle burst system
-    │   └── engine.js          # Three.js renderer, camera, movement & collisions
-    ├── ai/
-    │   ├── apiMiddleware.js   # Server-side Gemini REST proxy (/api/challenge)
-    │   └── challenges.js      # Offline challenge deck & client API helper
-    └── ui/
-        ├── hud.js             # Live HUD, radar mini-map, prompt & toasts
-        └── screens.js         # Menu, instructions, leaderboard, select, modals & ending
-```
-
----
-
-## 🚀 Installation & Running Locally
-
-### 1. Install Dependencies
 ```bash
 npm install
+npm run dev
 ```
+Open **`http://localhost:5173`**.
 
-### 2. Optional: Enable Live Gemini AI Challenges
-Copy `.env.example` to `.env` and add your Gemini API key (server-side only):
+*(Optional)* Enable live Gemini AI challenges by copying `.env.example` to `.env`:
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-2.0-flash
 ```
-> **Note:** If you skip this step, the game automatically displays `OFFLINE CHALLENGE DECK` and runs smoothly with 12 built-in student-life dilemmas!
 
-### 3. Start the Development Server
-```bash
-npm run dev
-```
-Open the URL shown in your terminal (typically `http://localhost:5173`).
-
-### 4. Production Build & Preview
+Production build:
 ```bash
 npm run build
 npm run preview
@@ -116,7 +119,32 @@ npm run preview
 
 ---
 
-## 🎤 Hackathon Demo Tips
-1. Select **Hackathon Demo (3:00)** on the Main Menu for a fast, high-energy stage run.
-2. Click the **🤖 Event** button in the top-right HUD at any time to showcase an AI-generated challenge popup live for judges!
-3. Highlight the **campus sunset transition**, **3D waypointer arrow**, **mini-map**, and **LocalStorage leaderboard persistence**.
+## 📸 Screenshots
+
+| Main Menu | Task & Question Builder |
+|---|---|
+| ![Main Menu](screenshots/01-main-menu.png) | ![Task Planner](screenshots/02-task-planner.png) |
+
+| Full Campus Map | AI Challenge Event |
+|---|---|
+| ![Campus Map](screenshots/06-full-campus-map.png) | ![AI Challenge](screenshots/05-ai-challenge-popup.png) |
+
+---
+
+## 📁 Folder Structure
+
+```text
+├── index.html
+├── package.json
+├── vite.config.js               # Vite config + server-side Gemini middleware
+├── .env.example                 # Optional server-side GEMINI_API_KEY template
+├── public/audio/bg-music.m4a    # Looping background music
+├── screenshots/                 # 6 Devpost-ready 1200x800 (3:2) screenshots
+└── src/
+    ├── main.js                  # Game bootstrap, state wiring & loop
+    ├── styles/main.css          # Purple/navy gaming UI & responsive styles
+    ├── core/                    # constants.js, state.js, storage.js, audio.js
+    ├── game/                    # campus.js, character.js, distractions.js, particles.js, engine.js
+    ├── ai/                      # apiMiddleware.js, challenges.js
+    └── ui/                      # hud.js, screens.js
+```
